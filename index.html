@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أذكار الصباح والمساء</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f4f8f5;
+      color: #173c2b;
+      text-align: center;
+      padding: 20px;
+      line-height: 1.8;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 500px;
+    }
+    button {
+      background: #237750;
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #count { font-size: 24px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>أذكار الصباح والمساء</h1>
+
+  <div class="card">
+    <h2>ذكر الصباح والمساء</h2>
+    <p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+    <p>التكرار: ١٠٠ مرة</p>
+    <p>المصدر: صحيح مسلم</p>
+    <p id="count">0 / 100</p>
+    <button onclick="increment()">اضغط بعد الذكر</button>
+    <button onclick="resetCount()">إعادة العدّاد</button>
+  </div>
+
+  <script>
+    let count = Number(localStorage.getItem("count") || 0);
+
+    function showCount() {
+      document.getElementById("count").textContent = count + " / 100";
+    }
+
+    function increment() {
+      if (count < 100) count++;
+      localStorage.setItem("count", count);
+      showCount();
+    }
+
+    function resetCount() {
+      count = 0;
+      localStorage.setItem("count", count);
+      showCount();
+    }
+
+    showCount();
+  </script>
+</body>
+</html>
