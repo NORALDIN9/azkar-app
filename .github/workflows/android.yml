@@ -21,7 +21,10 @@ jobs:
 
       - name: تجهيز Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'  
 
+          
       - name: تجهيز Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
