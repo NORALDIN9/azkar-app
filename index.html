@@ -4,15 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>أذكار الصباح والمساء</title>
+
   <style>
     body {
       font-family: sans-serif;
-      background: #f4f8f5;
+      background: #f3f8f4;
       color: #173c2b;
       text-align: center;
-      padding: 20px;
+      padding: 16px;
       line-height: 1.8;
     }
+
+    body.dark {
+      background: #17241d;
+      color: #f1f7f2;
+    }
+
     .card {
       background: white;
       border-radius: 16px;
@@ -20,51 +27,95 @@
       margin: 20px auto;
       max-width: 500px;
     }
+
+    body.dark .card {
+      background: #283b30;
+    }
+
     button {
       background: #237750;
       color: white;
       border: 0;
       border-radius: 10px;
-      padding: 12px 22px;
-      font-size: 18px;
-      cursor: pointer;
+      padding: 12px 18px;
+      margin: 5px;
+      font-size: 17px;
     }
-    #count { font-size: 24px; font-weight: bold; }
+
+    .dhikr {
+      font-size: 25px;
+    }
+
+    .count {
+      font-size: 22px;
+      font-weight: bold;
+    }
   </style>
 </head>
+
 <body>
   <h1>أذكار الصباح والمساء</h1>
 
+  <button onclick="toggleDark()">تغيير الوضع الليلي</button>
+
   <div class="card">
-    <h2>ذكر الصباح والمساء</h2>
-    <p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+    <h2>أذكار الصباح</h2>
+    <p class="dhikr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
     <p>التكرار: ١٠٠ مرة</p>
-    <p>المصدر: صحيح مسلم</p>
-    <p id="count">0 / 100</p>
-    <button onclick="increment()">اضغط بعد الذكر</button>
-    <button onclick="resetCount()">إعادة العدّاد</button>
+    <p>المصدر: صحيح مسلم، حديث ٢٦٩٢</p>
+    <p class="count" id="morningCount"></p>
+    <button onclick="increment('morning')">اضغط بعد الذكر</button>
+    <button onclick="resetCount('morning')">إعادة العدّاد</button>
+  </div>
+
+  <div class="card">
+    <h2>أذكار المساء</h2>
+    <p class="dhikr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+    <p>التكرار: ١٠٠ مرة</p>
+    <p>المصدر: صحيح مسلم، حديث ٢٦٩٢</p>
+    <p class="count" id="eveningCount"></p>
+    <button onclick="increment('evening')">اضغط بعد الذكر</button>
+    <button onclick="resetCount('evening')">إعادة العدّاد</button>
   </div>
 
   <script>
-    let count = Number(localStorage.getItem("count") || 0);
+    const counts = {
+      morning: Number(localStorage.getItem("morning") || 0),
+      evening: Number(localStorage.getItem("evening") || 0)
+    };
 
-    function showCount() {
-      document.getElementById("count").textContent = count + " / 100";
+    function showCount(period) {
+      const number = counts[period].toLocaleString("ar");
+      document.getElementById(period + "Count").textContent =
+        "عدد المرات: " + number + " من ١٠٠";
     }
 
-    function increment() {
-      if (count < 100) count++;
-      localStorage.setItem("count", count);
-      showCount();
+    function increment(period) {
+      if (counts[period] < 100) counts[period]++;
+      localStorage.setItem(period, counts[period]);
+      showCount(period);
     }
 
-    function resetCount() {
-      count = 0;
-      localStorage.setItem("count", count);
-      showCount();
+    function resetCount(period) {
+      counts[period] = 0;
+      localStorage.setItem(period, 0);
+      showCount(period);
     }
 
-    showCount();
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem(
+        "dark",
+        document.body.classList.contains("dark") ? "yes" : "no"
+      );
+    }
+
+    if (localStorage.getItem("dark") === "yes") {
+      document.body.classList.add("dark");
+    }
+
+    showCount("morning");
+    showCount("evening");
   </script>
 </body>
 </html>
