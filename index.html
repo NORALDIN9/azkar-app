@@ -12,7 +12,7 @@
       color: #173c2b;
       text-align: center;
       padding: 16px;
-      line-height: 1.9;
+      line-height: 2;
     }
 
     body.dark {
@@ -75,85 +75,55 @@
   <script>
     const adhkar = [
       {
+        id: "tasbih",
+        title: "التسبيح",
         text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
         total: 100,
         source: "صحيح مسلم، حديث ٢٦٩٢"
       },
       {
+        id: "bismillah",
+        title: "بسم الله الذي لا يضر",
         text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
         total: 3,
         source: "سنن أبي داود، حديث ٥٠٨٨"
       },
       {
+        id: "raditu",
+        title: "رضيت بالله ربًا",
         text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
         total: 3,
         source: "سنن أبي داود، حديث ٥٠٧٢"
+      },
+      {
+        id: "istighfar",
+        title: "سيد الاستغفار",
+        text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+        total: 1,
+        source: "صحيح البخاري، حديث ٦٣٠٦"
+      },
+      {
+        id: "ikhlas",
+        title: "سورة الإخلاص",
+        text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+        total: 3,
+        source: "القرآن الكريم، سورة الإخلاص. وقراءتها صباحًا ومساءً: سنن أبي داود، حديث ٥٠٨٢"
+      },
+      {
+        id: "falaq",
+        title: "سورة الفلق",
+        text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        total: 3,
+        source: "القرآن الكريم، سورة الفلق. وقراءتها صباحًا ومساءً: سنن أبي داود، حديث ٥٠٨٢"
+      },
+      {
+        id: "nas",
+        title: "سورة الناس",
+        text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+        total: 3,
+        source: "القرآن الكريم، سورة الناس. وقراءتها صباحًا ومساءً: سنن أبي داود، حديث ٥٠٨٢"
       }
     ];
 
     function render(period) {
-      const container = document.getElementById(period);
-      container.innerHTML = "";
-
-      adhkar.forEach((dhikr, index) => {
-        const key = "count-" + period + "-" + index;
-        let count = Number(localStorage.getItem(key) || 0);
-        count = Math.max(0, Math.min(count, dhikr.total));
-
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const text = document.createElement("p");
-        text.className = "dhikr";
-        text.textContent = dhikr.text;
-
-        const source = document.createElement("p");
-        source.textContent = "المصدر: " + dhikr.source;
-
-        const counter = document.createElement("p");
-        counter.className = "count";
-
-        function showCount() {
-          counter.textContent =
-            "عدد المرات: " + count + " من " + dhikr.total;
-        }
-
-        const addButton = document.createElement("button");
-        addButton.textContent = "اضغط بعد الذكر";
-        addButton.onclick = function () {
-          if (count < dhikr.total) count++;
-          localStorage.setItem(key, count);
-          showCount();
-        };
-
-        const resetButton = document.createElement("button");
-        resetButton.textContent = "إعادة العدّاد";
-        resetButton.onclick = function () {
-          count = 0;
-          localStorage.setItem(key, count);
-          showCount();
-        };
-
-        showCount();
-        card.append(text, source, counter, addButton, resetButton);
-        container.appendChild(card);
-      });
-    }
-
-    function toggleDark() {
-      document.body.classList.toggle("dark");
-      localStorage.setItem(
-        "dark",
-        document.body.classList.contains("dark") ? "yes" : "no"
-      );
-    }
-
-    if (localStorage.getItem("dark") === "yes") {
-      document.body.classList.add("dark");
-    }
-
-    render("morning");
-    render("evening");
-  </script>
-</body>
-</html>
+      const container = 
