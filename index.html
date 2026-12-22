@@ -32,7 +32,8 @@
       background: #283b30;
     }
 
-    button {
+    button, .link {
+      display: inline-block;
       background: #237750;
       color: white;
       border: 0;
@@ -40,6 +41,8 @@
       padding: 12px 18px;
       margin: 5px;
       font-size: 17px;
+      text-decoration: none;
+      cursor: pointer;
     }
 
     .dhikr {
@@ -58,10 +61,15 @@
 
   <button onclick="toggleDark()">تغيير الوضع الليلي</button>
 
-  <h2>أذكار الصباح</h2>
+  <nav>
+    <a class="link" href="#morning-title">أذكار الصباح</a>
+    <a class="link" href="#evening-title">أذكار المساء</a>
+  </nav>
+
+  <h2 id="morning-title">أذكار الصباح</h2>
   <div id="morning"></div>
 
-  <h2>أذكار المساء</h2>
+  <h2 id="evening-title">أذكار المساء</h2>
   <div id="evening"></div>
 
   <script>
@@ -75,6 +83,11 @@
         text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
         total: 3,
         source: "سنن أبي داود، حديث ٥٠٨٨"
+      },
+      {
+        text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+        total: 3,
+        source: "سنن أبي داود، حديث ٥٠٧٢"
       }
     ];
 
