@@ -12,7 +12,7 @@
       color: #173c2b;
       text-align: center;
       padding: 16px;
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
     body.dark {
@@ -43,11 +43,11 @@
     }
 
     .dhikr {
-      font-size: 25px;
+      font-size: 23px;
     }
 
     .count {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: bold;
     }
   </style>
@@ -58,48 +58,73 @@
 
   <button onclick="toggleDark()">تغيير الوضع الليلي</button>
 
-  <div class="card">
-    <h2>أذكار الصباح</h2>
-    <p class="dhikr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
-    <p>التكرار: ١٠٠ مرة</p>
-    <p>المصدر: صحيح مسلم، حديث ٢٦٩٢</p>
-    <p class="count" id="morningCount"></p>
-    <button onclick="increment('morning')">اضغط بعد الذكر</button>
-    <button onclick="resetCount('morning')">إعادة العدّاد</button>
-  </div>
+  <h2>أذكار الصباح</h2>
+  <div id="morning"></div>
 
-  <div class="card">
-    <h2>أذكار المساء</h2>
-    <p class="dhikr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
-    <p>التكرار: ١٠٠ مرة</p>
-    <p>المصدر: صحيح مسلم، حديث ٢٦٩٢</p>
-    <p class="count" id="eveningCount"></p>
-    <button onclick="increment('evening')">اضغط بعد الذكر</button>
-    <button onclick="resetCount('evening')">إعادة العدّاد</button>
-  </div>
+  <h2>أذكار المساء</h2>
+  <div id="evening"></div>
 
   <script>
-    const counts = {
-      morning: Number(localStorage.getItem("morning") || 0),
-      evening: Number(localStorage.getItem("evening") || 0)
-    };
+    const adhkar = [
+      {
+        text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+        total: 100,
+        source: "صحيح مسلم، حديث ٢٦٩٢"
+      },
+      {
+        text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+        total: 3,
+        source: "سنن أبي داود، حديث ٥٠٨٨"
+      }
+    ];
 
-    function showCount(period) {
-      const number = counts[period].toLocaleString("ar");
-      document.getElementById(period + "Count").textContent =
-        "عدد المرات: " + number + " من ١٠٠";
-    }
+    function render(period) {
+      const container = document.getElementById(period);
+      container.innerHTML = "";
 
-    function increment(period) {
-      if (counts[period] < 100) counts[period]++;
-      localStorage.setItem(period, counts[period]);
-      showCount(period);
-    }
+      adhkar.forEach((dhikr, index) => {
+        const key = "count-" + period + "-" + index;
+        let count = Number(localStorage.getItem(key) || 0);
+        count = Math.max(0, Math.min(count, dhikr.total));
 
-    function resetCount(period) {
-      counts[period] = 0;
-      localStorage.setItem(period, 0);
-      showCount(period);
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const text = document.createElement("p");
+        text.className = "dhikr";
+        text.textContent = dhikr.text;
+
+        const source = document.createElement("p");
+        source.textContent = "المصدر: " + dhikr.source;
+
+        const counter = document.createElement("p");
+        counter.className = "count";
+
+        function showCount() {
+          counter.textContent =
+            "عدد المرات: " + count + " من " + dhikr.total;
+        }
+
+        const addButton = document.createElement("button");
+        addButton.textContent = "اضغط بعد الذكر";
+        addButton.onclick = function () {
+          if (count < dhikr.total) count++;
+          localStorage.setItem(key, count);
+          showCount();
+        };
+
+        const resetButton = document.createElement("button");
+        resetButton.textContent = "إعادة العدّاد";
+        resetButton.onclick = function () {
+          count = 0;
+          localStorage.setItem(key, count);
+          showCount();
+        };
+
+        showCount();
+        card.append(text, source, counter, addButton, resetButton);
+        container.appendChild(card);
+      });
     }
 
     function toggleDark() {
@@ -114,8 +139,8 @@
       document.body.classList.add("dark");
     }
 
-    showCount("morning");
-    showCount("evening");
+    render("morning");
+    render("evening");
   </script>
 </body>
 </html>
